@@ -1,6 +1,6 @@
 SCVA: Roland Sound Canvas VA, a MIDI VST plugin https://www.roland.com/us/products/rc_sound_canvas_va/ , abandonware https://support.roland.com/hc/en-us/articles/30557546290459-Sound-Canvas-VA-Is-it-still-available-for-purchase .
 
-Qtractor, yabridge, yabridgectl installed.
+Arch Linux KDE, Qtractor, yabridge, yabridgectl installed.
 
 • Install SCVA
 
@@ -9,23 +9,25 @@ Setup SOUND Canvas VA v1.1.6.exe via Proton (or Wine)
 
 • Option: modify yabridge to use Proton instead of Wine
 
-yabridge https://archlinux.org/packages/extra/x86_64/yabridge/ uses by default Wine (a dependency), to use Proton instead, modify the yabridge-*-x86_64.pkg.tar.zst package, run:
+yabridge uses by default Wine (a dependency), to use Proton instead, modify the yabridge-*-x86_64.pkg.tar.zst package, run:
 ⃝
 sudo pacman -Swdd --noconfirm yabridge
-a=/tmp/!/yabridge-*-x86_64.pkg
-tar --one-top-level -xf $a.tar.zst -C /tmp/!
+a=/pacman_cachedir_path/yabridge-*-x86_64.pkg
+tar --one-top-level -xf $a.tar.zst -C /pacman_cachedir_path
 sed -i /wine/d $a/.BUILDINFO $a/.PKGINFO
-sed -i 2cPATH=/a_path/pfx/drive_c/Program"' Files (x86)/Steam/steamapps/common/Proton - 'a_version/files/bin:\$PATH\nexport "PATH $a/usr/bin/yabridge-host.exe
-tar -cf /tmp/!/.tar -C $a $(ls -A $a)
-sudo pacman -U --noconfirm /tmp/!/.tar
-rm -r /tmp/!
-yabridgectl add /a_path/pfx/drive_c/Program\ Files/Steinberg/VSTPlugins
-WINEPREFIX=/a_path/pfx yabridgectl sync
+sed -i '2c\
+PATH=/proton_path/steamapps/common/Proton\\ a_version/files/bin:\$PATH\
+export PATH' $a/usr/bin/yabridge-host.exe
+tar -cf /pacman_cachedir_path/.tar -C $a $(ls -A $a)
+sudo pacman -U --noconfirm /pacman_cachedir_path/.tar
+rm -r /pacman_cachedir_path/*
+yabridgectl add /pfx_path/pfx/drive_c/Program\ Files/Steinberg/VSTPlugins
+WINEPREFIX=/pfx_path/pfx yabridgectl sync
 ⏺
 
 Instead of editing /usr/bin/yabridge-host.exe :
 ⃝
-WINELOADER=/a_path/pfx/drive_c/'Program Files (x86)/Steam/steamapps/common/Proton a_version'/files/bin/wine qtractor
+WINELOADER=/a_path/steamapps/common/Proton\ a_version/files/bin/wine qtractor
 ⏺
 is also possible.
 
@@ -51,7 +53,7 @@ https://www.dosbox.com/wiki/Configuration:MIDI
 pmidi -l
 ⏺
 I've 128:0 for Qtractor so:
-/home/username/.dosbox/dosbox-0.74-3.conf , midiconfig=128:0 .
+/home/username/.dosbox/dosbox-0.74-3.conf : midiconfig=128:0 .
 
 Duke Nukem 3D https://archive.org/download/DukeNukem3DKillATonCollectionUSA installed:
 DOSBox, cd KILLATON/ATOMIC, SETUP.EXE, Sound Setup, Choose Music Card, Sound Canvas, the default MIDI Port 0x330,
@@ -63,7 +65,7 @@ Save and launch Duke Nukem 3D
 
 • The latest SCVA 1.16
 
-https://archive.org/download/sound-canvas-1.16/Sound%20Canvas%201.16.zip but at the time I write, still not cracked, https://archive.org/details/sound-canvas-1.16 see my review (jebez0).
+https://archive.org/download/sound-canvas-1.16/Sound%20Canvas%201.16.zip but at the time I write, still not cracked, https://archive.org/details/sound-canvas-1.16 see my review by jebez0.
 
 • Misc
 
